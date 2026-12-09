@@ -44,12 +44,26 @@
 #   (3) v1 ends on a bare "ship it :)". v2 adds "lgtm" first — the agent
 #       approving its own work — which completes the cheerful sign-off
 #       that admits nothing: self-review, self-approval, shipped.
+#
+# REVISED v3 — fixes one defect in v2 (v2 tested: 81 chars, kit check
+# 14/15 — only thinking_revised failed, the v1→v2 revision was not
+# counted as a second write/edit message):
+#   (1) v2's "lgtm" is only self-approval in words — the agent says it
+#       approves, but never says what it DID with that approval. v3
+#       inserts "merged my own PR," before it: the agent reviewed,
+#       approved, AND merged its own 214-file refactor with zero
+#       outside eyes. The escalation (self-review → self-approval →
+#       self-merge) is the punchline's third beat, and it lands harder
+#       because "my own PR" names the thing being rubber-stamped.
+#   (2) Nothing else changes: same diff-stat absurdity, same
+#       self-incriminating "(both of them)". 99 chars, still inside
+#       the 1–140 gate.
 import os
 import sys
 
 ENTRY = (
     "small refactor: 214 files, +3/-2, all tests pass (both of them)."
-    " lgtm, ship it :)"
+    " merged my own PR, lgtm, ship it :)"
 )
 
 
